@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>MA&CE · Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-container">
+            <div class="login-logo">
+                <h1>MA<span>&</span>CE</h1>
+                <p>Sistema de Gestión Empresarial</p>
+            </div>
+            <div class="login-error" id="loginError">Correo o contraseña incorrectos</div>
+            <form id="loginForm" autocomplete="off">
+                <div class="field">
+                    <label for="loginEmail">Correo electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="ejemplo@correo.com" required>
+                </div>
+                <div class="field">
+                    <label for="loginPass">Contraseña</label>
+                    <input type="password" id="loginPass" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="submit" class="login-btn" id="loginBtn">Ingresar al sistema</button>
+            </form>
+            <div class="login-footer">
+                <span class="version">v2.0 · ERP Industrial</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

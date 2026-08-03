@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>MA&CE · ERP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div style="color:#fff;font-weight:700;font-size:20px;letter-spacing:1px;">MA<span style="color:#6a8aaa;">&</span>CE</div>
+                <span class="version">v2.0</span>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-tree">
+                    <div class="tree-toggle" id="treeToggleClientes">
+                        <span class="arrow open">▶</span>
+                        <span class="icon">◈</span>
+                        <span>Control de clientes</span>
+                    </div>
+                    <div class="tree-children open" id="treeChildrenClientes">
+                        <div class="nav-item" data-view="panel" data-perm="verDashboard">
+                            <span class="icon">◆</span>
+                            <span>Dashboard</span>
+                            <span class="badge" id="sidebarBadgePanel">0</span>
+                        </div>
+                        <div class="nav-item" data-view="clientes" data-perm="verClientes">
+                            <span class="icon">◈</span>
+                            <span>Clientes</span>
+                            <span class="badge" id="sidebarBadgeClientes">0</span>
+                        </div>
+                        <div class="nav-item" data-view="nuevo" data-perm="verNuevoCliente">
+                            <span class="icon">+</span>
+                            <span>Nuevo cliente</span>
+                        </div>
+                        <div class="nav-item" data-view="campo" data-perm="verRutaCampo">
+                            <span class="icon">⊙</span>
+                            <span>Kanban</span>
+                            <span class="badge" id="sidebarBadgeCampo">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item" data-view="finanzas" data-perm="verFinanzas">
+                    <span class="icon">◆</span><span>Finanzas y contabilidad</span>
+                </div>
+                <div class="nav-item" data-perm="verServiciosCampo"><span class="icon">◆</span><span>Gestión de servicios de campo</span></div>
+                <div class="nav-item" data-perm="verTransporte"><span class="icon">◆</span><span>Gestión de transporte</span></div>
+                <div class="nav-item" data-perm="verCalidad"><span class="icon">◆</span><span>Calidad</span></div>
+                <div class="nav-item" data-perm="verDocumental"><span class="icon">◆</span><span>Gestión documental</span></div>
+                <div class="nav-item" data-perm="verInformes"><span class="icon">◆</span><span>Informes y análisis</span></div>
+                <div class="nav-item" data-perm="verEcommerce"><span class="icon">◆</span><span>E-commerce</span></div>
+                <div class="nav-item" data-view="ventas" data-perm="verVentas"><span class="icon">◆</span><span>Ventas</span></div>
+                <div class="nav-item" data-perm="verCompras"><span class="icon">◆</span><span>Compras</span></div>
+                <div class="nav-item" data-perm="verCadenaSuministro"><span class="icon">◆</span><span>Cadena de suministro</span></div>
+                <div class="nav-item" data-perm="verProduccion"><span class="icon">◆</span><span>Producción</span></div>
+                <div class="nav-item" data-perm="verAlmacen"><span class="icon">◆</span><span>Almacén</span></div>
+                
+                <!-- INVENTARIO CON SUBMENÚ -->
+                <div class="nav-tree">
+                    <div class="tree-toggle" id="treeToggleInventario">
+                        <span class="arrow open">▶</span>
+                        <span class="icon">◆</span>
+                        <span>Inventario</span>
+                        <span class="badge" id="sidebarBadgeInventario" style="display:none;">0</span>
+                    </div>
+                    <div class="tree-children open" id="treeChildrenInventario">
+                        <div class="nav-item" data-view="inventario" data-perm="verInventario">
+                            <span class="icon">◈</span>
+                            <span>Gestión de inventario</span>
+                        </div>
+                        <div class="nav-item" data-view="programacion" data-perm="verProgramacion">
+                            <span class="icon">◈</span>
+                            <span>Programación</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-item" data-perm="verProyectos"><span class="icon">◆</span><span>Proyectos</span></div>
+                <div class="nav-item" data-perm="verCRM"><span class="icon">◆</span><span>CRM</span></div>
+                <div class="nav-item" data-perm="verRRHH"><span class="icon">◆</span><span>RRHH</span></div>
+
+                <div class="nav-item" data-view="configuracion" data-perm="verConfiguracion" style="margin-top:8px; border-top:1px solid #2a3348; padding-top:8px; display:none;">
+                    <span class="icon">⚙</span>
+                    <span>Configuración</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="top-header">
+                <div class="breadcrumb">
+                    <span>Inicio</span>
+                    <span class="sep">/</span>
+                    <span class="current" id="breadcrumbCurrent">Configuración</span>
+                </div>
+                <div class="header-actions">
+                    <!-- NOTIFICACIONES -->
+                    <div class="notification-wrapper">
+                        <button class="notification-bell" id="notificationBell">
+                            🔔
+                            <span class="notification-badge" id="notificationBadge">0</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>Notificaciones</span>
+                                <button class="dropdown-clear" id="clearNotifications">Marcar todas como leídas</button>
+                            </div>
+                            <div class="dropdown-body" id="notificationList">
+                                <div class="notification-empty">No hay notificaciones pendientes</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DROPDOWN USUARIO -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <button class="user-dropdown-btn" id="userDropdownBtn">
+                            <span class="avatar" id="headerAvatar">MS</span>
+                            <span class="user-name" id="headerUserName">Marisol</span>
+                            <span class="chevron">▼</span>
+                        </button>
+                        <div class="user-dropdown-menu" id="userDropdownMenu">
+                            <div class="dropdown-item profile">
+                                <div class="profile-avatar" id="dropdownAvatar">MS</div>
+                                <div class="profile-info">
+                                    <div class="profile-name" id="dropdownName">Marisol</div>
+                                    <div class="profile-email" id="dropdownEmail">marisol@ma-ce.com</div>
+                                    <div class="profile-role" id="dropdownRole">Vendedor</div>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item logout" id="dropdownLogout">Cerrar sesión</button>
+                        </div>
+                    </div>
+
+                    <div class="sync-status">
+                        <span class="dot" id="syncDot"></span>
+                        <span id="syncLabel">Guardado</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TOOLBAR (clientes) -->
+            <div class="toolbar" id="toolbar" style="display:none;">
+                <button class="btn btn-primary" id="btnNuevoCliente"><span class="ic">+</span> Nuevo cliente</button>
+                <button class="btn" id="btnRefresh"><span class="ic">⟳</span> Actualizar</button>
+                <button class="btn" id="btnExport"><span class="ic">⬇</span> Exportar</button>
+                <div class="search-box">
+                    <span class="ic">⌕</span>
+                    <input type="search" id="searchInput" placeholder="Buscar cliente...">
+                </div>
+                <select class="filter-select" id="statusFilter">
+                    <option value="">Todos los estatus</option>
+                </select>
+            </div>
+
+            <!-- TOOLBAR INVENTARIO (con nuevo filtro de colores) -->
+            <div class="toolbar" id="toolbarInventario" style="display:none;">
+                <button class="btn btn-primary" id="btnNuevoProducto"><span class="ic">+</span> Nuevo producto</button>
+                <button class="btn" id="btnExportInventario"><span class="ic">⬇</span> Exportar</button>
+                <button class="btn" id="btnImportInventario"><span class="ic">⬆</span> Importar</button>
+                <input type="file" id="inputImportInventario" accept=".csv" style="display:none;">
+                <div class="search-box">
+                    <span class="ic">⌕</span>
+                    <input type="search" id="inventarioSearchInput" placeholder="Buscar producto, SKU o variante...">
+                </div>
+                <select class="filter-select" id="inventarioFilterSelect">
+                    <option value="todo">Todo</option>
+                    <option value="bajo">Bajo stock (≤10)</option>
+                    <option value="sinstock">Sin stock</option>
+                    <option value="comprometido">Con comprometido</option>
+                </select>
+                <!-- NUEVO FILTRO POR COLOR -->
+                <select class="filter-select" id="inventarioColorFilter">
+                    <option value="todos">Todos los colores</option>
+                </select>
+            </div>
+
+            <!-- TOOLBAR VENTAS -->
+            <div class="toolbar" id="toolbarVentas" style="display:none;">
+                <button class="btn btn-primary" id="ventasBtnNuevaVenta"><span class="ic">+</span> Nueva venta</button>
+                <button class="btn" id="ventasBtnRefresh"><span class="ic">⟳</span> Actualizar</button>
+                <div class="search-box">
+                    <span class="ic">⌕</span>
+                    <input type="search" id="ventasHistorialSearch" placeholder="Buscar en historial...">
+                </div>
+            </div>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="content">
+
+                    <!-- INICIO -->
+                    <div class="view-inicio active" id="view-inicio">
+                        <div class="portal-content"></div>
+                    </div>
+
+                    <!-- DASHBOARD PANEL -->
+                    <section class="view" id="view-panel">
+                        <div class="section-header">
+                            <h2 id="panelTitle">Dashboard de ventas</h2>
+                            <p id="panelSubtitle">Cartera asignada a Marisol</p>
+                        </div>
+
+                        <div id="weeklyFocus" style="margin-bottom:16px; display:none;">
+                            <div class="focus-header">
+                                <span>📌 <strong>Focus de la semana</strong></span>
+                                <span id="focusCount">0 negocios por cerrar</span>
+                            </div>
+                            <div id="focusList" class="focus-grid"></div>
+                        </div>
+
+                        <div id="dashboardAutomation" style="margin-bottom:16px;">
+                            <div class="agenda-header">
+                                <div>
+                                    <h3>📅 Agenda de automatización</h3>
+                                    <span class="agenda-subtitle">Tus próximas acciones comerciales</span>
+                                </div>
+                                <div class="agenda-controls">
+                                    <button class="btn btn-sm" id="calendarViewWeek">Semana</button>
+                                    <button class="btn btn-sm btn-primary" id="calendarViewMonth">Mes</button>
+                                    <button class="btn btn-sm" id="calendarPrev">‹</button>
+                                    <span id="calendarMonthYear" style="font-size:12px; font-weight:600; min-width:120px; text-align:center;"></span>
+                                    <button class="btn btn-sm" id="calendarNext">›</button>
+                                </div>
+                            </div>
+                            <div id="calendarGrid" class="calendar-grid-pro"></div>
+                            <div class="agenda-legend">
+                                <span><span class="legend-dot" style="background:#C4A050;"></span> Seguimiento</span>
+                                <span><span class="legend-dot" style="background:#3A8A6A;"></span> Activo</span>
+                                <span><span class="legend-dot" style="background:#8A6AAA;"></span> Recuperación</span>
+                                <span><span class="legend-dot" style="background:#8A8A8A;"></span> Descartado</span>
+                                <span><span class="legend-dot" style="background:#A06A7A;"></span> Otros</span>
+                                <span><span class="legend-dot" style="background:#e74c3c;"></span> ⚠️ Urgente (Vence hoy)</span>
+                            </div>
+                        </div>
+
+                        <div id="alertasContainer" style="margin-bottom:12px; display:none;">
+                            <div class="alertas-header">
+                                <span>⏰ Recordatorios de seguimiento</span>
+                                <span class="alertas-count" id="alertasCount">0</span>
+                            </div>
+                            <div id="alertasList" class="alertas-list"></div>
+                        </div>
+
+                        <div class="kpi-grid" id="kpiGrid" style="display:none;">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">👥</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiTotalClientes">0</span>
+                                    <span class="kpi-label">Total clientes</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">💰</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiTotalVentas">$0</span>
+                                    <span class="kpi-label">Volumen de ventas</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">📦</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiTotalPedidos">0</span>
+                                    <span class="kpi-label">Total pedidos</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">📈</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiPromedioVenta">$0</span>
+                                    <span class="kpi-label">Promedio por cliente</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">⚠️</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiSaldoPendiente">$0</span>
+                                    <span class="kpi-label">Saldo pendiente total</span>
+                                </div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">⭐</div>
+                                <div class="kpi-info">
+                                    <span class="kpi-number" id="kpiVigentes">0</span>
+                                    <span class="kpi-label">Clientes vigentes</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid" id="statsGrid">
+                            <div class="stat-card">
+                                <div class="bar"></div>
+                                <div class="number" id="statClientes">0</div>
+                                <div class="label">Clientes</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="bar"></div>
+                                <div class="number" id="statVigentes">0</div>
+                                <div class="label">Vigentes</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="bar"></div>
+                                <div class="number" id="statProspectos">0</div>
+                                <div class="label">Prospectos</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="bar"></div>
+                                <div class="number" id="statSeguimiento">0</div>
+                                <div class="label">En seguimiento</div>
+                            </div>
+                        </div>
+
+                        <div class="charts-row" id="chartsRow1" style="display:none;">
+                            <div class="chart-card"><h4>Distribución por estatus</h4><div class="chart-container"><canvas id="chartEstatus"></canvas></div></div>
+                            <div class="chart-card"><h4>Ventas por vendedor</h4><div class="chart-container"><canvas id="chartVendedores"></canvas></div></div>
+                        </div>
+                        <div class="charts-row" id="chartsRow2" style="display:none;">
+                            <div class="chart-card"><h4>Top 10 clientes por volumen de compras</h4><div class="chart-container" style="height:250px;"><canvas id="chartTopVolumen"></canvas></div></div>
+                            <div class="chart-card"><h4>Top 10 clientes con mayor saldo pendiente</h4><div class="chart-container" style="height:250px;"><canvas id="chartTopSaldo"></canvas></div></div>
+                        </div>
+                        <div class="charts-row" id="chartsRow3" style="display:none;">
+                            <div class="chart-card"><h4>Top 10 clientes con más pedidos</h4><div class="chart-container" style="height:250px;"><canvas id="chartTopPedidos"></canvas></div></div>
+                            <div class="chart-card"><h4>Distribución por comportamiento</h4><div class="chart-container" style="height:250px;"><canvas id="chartComportamiento"></canvas></div></div>
+                        </div>
+
+                        <div id="metricasActividad" style="display:none; margin-top:12px; background:var(--bg-surface); border:1px solid var(--border-light); padding:12px 14px;">
+                            <h4 style="font-size:12px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:8px;">📊 Actividad de hoy por vendedor</h4>
+                            <div id="actividadHoy" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:8px;"></div>
+                        </div>
+
+                        <div class="breakdown-card" id="rankingCard" style="display:none;">
+                            <h3>Ranking de clientes</h3>
+                            <div id="rankingList"></div>
+                        </div>
+                    </section>
+
+                    <!-- CLIENTES -->
+                    <section class="view" id="view-clientes">
+                        <div class="section-header">
+                            <h2>Cartera de clientes</h2>
+                            <p id="filterNote">Mostrando todos los clientes</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr><th>No.</th><th>Cliente</th><th>Comercial</th><th>Giro</th><th>Estatus</th><th>Vendedor</th><th>Celular</th><th>Acciones</th></tr>
+                                </thead>
+                                <tbody id="tableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="client-cards" id="cardsList"></div>
+                    </section>
+
+                    <!-- NUEVO CLIENTE -->
+                    <section class="view" id="view-nuevo">
+                        <div class="section-header">
+                            <h2>Registro de cliente</h2>
+                            <p id="formSubtitle">Campos obligatorios marcados con <span style="color:var(--status-danger);">*</span></p>
+                        </div>
+                        <div id="permissionBlock"></div>
+                        <form id="clientForm" class="form-grid" novalidate>
+                            <input type="hidden" name="editId" id="editId" value="">
+                            
+                            <!-- IDENTIFICACIÓN -->
+                            <fieldset>
+                                <legend>Identificación</legend>
+                                <div class="field"><label>No. de cliente</label><div class="readonly-chip" id="autoClientId">Se genera automáticamente</div></div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="prefijo"><label>Prefijo</label><select name="prefijo"><option value="">Sin prefijo</option></select></div>
+                                    <div class="field" data-field="nombre"><label>Nombre(s) <span class="required">*</span></label>
+                                        <input type="text" name="nombre" id="nombreInput" placeholder="Karla" required>
+                                        <span class="field-error">Nombre(s) requerido</span>
+                                    </div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="apellidoPaterno"><label>Apellido Paterno <span class="required">*</span></label>
+                                        <input type="text" name="apellidoPaterno" id="apellidoPaternoInput" placeholder="Jiménez" required>
+                                        <span class="field-error">Apellido Paterno requerido</span>
+                                    </div>
+                                    <div class="field" data-field="apellidoMaterno"><label>Apellido Materno</label>
+                                        <input type="text" name="apellidoMaterno" id="apellidoMaternoInput" placeholder="García">
+                                    </div>
+                                </div>
+                                <div class="field" data-field="nombreComercial"><label>Nombre comercial</label><input type="text" name="nombreComercial" placeholder="Boutique Karla"></div>
+
+                                <div id="historialContainer" style="display:none; margin-top:12px; padding:10px; background:#f5f6f8; border:1px solid var(--border-light);">
+                                    <div style="font-size:11px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.3px; margin-bottom:6px;">📊 Historial de compras</div>
+                                    <div class="field-row-2">
+                                        <div class="field"><label>Última fecha de compra</label><div class="readonly-chip" id="ultimaCompraDisplay" style="background:#e8eaed;">—</div></div>
+                                        <div class="field"><label>Monto total comprado</label><div class="readonly-chip" id="montoTotalDisplay" style="background:#e8eaed;">$0</div></div>
+                                    </div>
+                                    <div class="field-row-2">
+                                        <div class="field"><label>Número de pedidos</label><div class="readonly-chip" id="numPedidosDisplay" style="background:#e8eaed;">0</div></div>
+                                        <div class="field"><label>Saldo pendiente</label><div class="readonly-chip" id="saldoPendienteDisplay" style="background:#e8eaed;">$0</div></div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- PERFIL COMERCIAL -->
+                            <fieldset>
+                                <legend>Perfil comercial</legend>
+                                <div class="field" data-field="giro"><label>Giro <span class="required">*</span></label><select name="giro" required><option value="">Seleccionar</option></select><span class="field-error">Giro requerido</span></div>
+                                <div class="field" data-field="nivelPrecio"><label>Nivel de precio</label><select name="nivelPrecio"><option value="">Seleccionar</option></select></div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="estatus"><label>Estatus <span class="required">*</span></label><select name="estatus" required><option value="">Seleccionar</option></select><span class="field-error">Estatus requerido</span></div>
+                                    <div class="field" data-field="comportamiento"><label>Comportamiento</label><select name="comportamiento"><option value="">Seleccionar</option></select></div>
+                                </div>
+                                <div class="field" data-field="origen"><label>Origen</label><select name="origen"><option value="">Seleccionar</option></select></div>
+                                <div class="field" data-field="comentarios"><label>Comentarios</label><textarea name="comentarios" rows="2" placeholder="Notas relevantes..."></textarea></div>
+                            </fieldset>
+
+                            <!-- VENDEDOR Y SEGUIMIENTO -->
+                            <fieldset>
+                                <legend>Vendedor y seguimiento</legend>
+                                <div class="field" data-field="vendedor">
+                                    <label>Vendedor asignado <span class="required">*</span></label>
+                                    <select name="vendedor" required id="vendedorSelect"><option value="">Seleccionar vendedor</option></select>
+                                    <span class="field-error">Vendedor requerido</span>
+                                    <span style="font-size:10px; color:var(--text-muted); margin-top:2px;">⚠️ Se asignará automáticamente al vendedor logueado</span>
+                                </div>
+                                <div class="field" data-field="seguimiento"><label>Responsable de seguimiento</label><select name="seguimiento"><option value="">Seleccionar</option></select></div>
+                                <div class="field" data-field="nivelCompra"><label>Nivel de compra</label><select name="nivelCompra"><option value="">Seleccionar</option></select></div>
+                            </fieldset>
+
+                            <!-- CONDICIONES COMERCIALES -->
+                            <fieldset>
+                                <legend>Condiciones comerciales</legend>
+                                <div class="field" data-field="condicionesPago"><label>Condiciones de pago <span class="required">*</span></label><select name="condicionesPago" required><option value="">Seleccionar</option></select><span class="field-error">Condición requerida</span></div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="lineaCredito"><label>Línea de crédito</label><input type="number" name="lineaCredito" min="0" placeholder="0.00"></div>
+                                    <div class="field" data-field="noTiendas"><label>No. de tiendas</label><input type="number" name="noTiendas" min="0" placeholder="0"></div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="paqueteriaPreferencia"><label>Paquetería de preferencia</label>
+                                        <select name="paqueteriaPreferencia"><option value="">Seleccionar paquetería</option></select>
+                                    </div>
+                                    <div class="field" data-field="factura"><label>Requiere factura</label>
+                                        <select name="factura" id="facturaSelect" onchange="toggleDatosFiscales()">
+                                            <option value="">Seleccionar</option>
+                                            <option value="Sí">Sí</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div id="btnDatosFiscalesContainer" style="display:none; margin-top:10px;">
+                                    <button type="button" class="btn btn-primary" id="btnAbrirFiscal" style="width:100%;">
+                                        <span class="ic">📄</span> Completar datos fiscales
+                                    </button>
+                                    <span style="font-size:10px; color:var(--text-muted); display:block; margin-top:4px; text-align:center;">⚠️ Los datos fiscales son obligatorios</span>
+                                </div>
+                            </fieldset>
+
+                            <!-- CONTACTO -->
+                            <fieldset>
+                                <legend>Contacto</legend>
+                                <div class="field" data-field="celular"><label>Celular <span class="required">*</span></label><input type="tel" name="celular" placeholder="3312345678" required><span class="field-error">10 dígitos requeridos</span></div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="correo"><label>Correo electrónico</label><input type="email" name="correo" placeholder="cliente@correo.com"></div>
+                                    <div class="field" data-field="oficina"><label>Teléfono oficina</label><input type="tel" name="oficina" placeholder="Opcional"></div>
+                                </div>
+                            </fieldset>
+
+                            <!-- DOMICILIO -->
+                            <fieldset class="full-width">
+                                <legend>Domicilio</legend>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="domTipo"><label>Tipo</label><select name="domTipo"><option value="">Sin definir</option></select></div>
+                                    <div class="field" data-field="domCP"><label>Código postal</label><input type="text" name="domCP" maxlength="5" placeholder="47270"><span class="cp-feedback" id="cpFeedback"></span></div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="domCalle"><label>Calle <span class="required">*</span></label><input type="text" name="domCalle" required><span class="field-error">Calle requerida</span></div>
+                                    <div class="field" data-field="domNoExt"><label>No. Ext</label><input type="text" name="domNoExt"></div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="domNoInt"><label>No. Int</label><input type="text" name="domNoInt"></div>
+                                    <div class="field" data-field="domColonia"><label>Colonia <span class="required">*</span></label><input type="text" name="domColonia" required><span class="field-error">Colonia requerida</span></div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="domCiudad"><label>Ciudad <span class="required">*</span></label><input type="text" name="domCiudad" required><span class="hint">Se completa con CP</span><span class="field-error">Ciudad requerida</span></div>
+                                    <div class="field" data-field="domEstado"><label>Estado <span class="required">*</span></label><input type="text" name="domEstado" required><span class="field-error">Estado requerido</span></div>
+                                </div>
+                                <div class="field-row-2">
+                                    <div class="field" data-field="domPais"><label>País</label><input type="text" name="domPais" value="México"></div>
+                                    <div class="field" data-field="domReferencias"><label>Referencias</label><input type="text" name="domReferencias" placeholder="Frente al parque..."></div>
+                                </div>
+                            </fieldset>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn" id="resetFormBtn">Limpiar</button>
+                                <button type="submit" class="btn btn-primary" id="saveClientBtn">Guardar cliente</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- KANBAN -->
+                    <section class="view" id="view-campo">
+                        <div id="pipelineContainer">
+                            <div class="pipeline-header">
+                                <div class="pipeline-header-left">
+                                    <h2>Kanban</h2>
+                                    <span class="pipeline-stats">
+                                        <span id="totalCountPipeline">0</span> clientes
+                                        <span class="sep">·</span>
+                                        <span id="totalValuePipeline">$0</span> estimado
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="pipeline-hint">Arrastra una tarjeta entre columnas para cambiar su etapa · Haz clic para ver detalles</p>
+                            <div class="pipeline-board" id="board"></div>
+                        </div>
+
+                        <div class="modal-overlay" id="modalPipeline">
+                            <div class="modal" style="max-width:480px;">
+                                <div class="modal-header">
+                                    <h3 id="modalTitlePipeline">Detalle del cliente</h3>
+                                    <button class="close-btn" id="modalClosePipeline">✕</button>
+                                </div>
+                                <div class="modal-body" id="modalBodyPipeline">
+                                    <div class="detail-row"><span class="label">Etapa</span><span id="modalStage" class="value"></span></div>
+                                    <div class="detail-row"><span class="label">Nombre</span><span id="modalName" class="value"></span></div>
+                                    <div class="detail-row"><span class="label">Producto</span><span id="modalProduct" class="value"></span></div>
+                                    <div class="detail-row"><span class="label">Valor estimado</span><span id="modalValor" class="value"></span></div>
+                                    <div class="detail-row"><span class="label">Próxima acción</span><span id="modalAccion" class="value"></span></div>
+                                    <div class="detail-row"><span class="label">Nota</span><span id="modalNota" class="value"></span></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn" id="modalDeletePipeline">Eliminar</button>
+                                    <button class="btn btn-primary" id="modalOkPipeline">Cerrar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FINANZAS -->
+                    <section class="view" id="view-finanzas">
+                        <div class="section-header">
+                            <h2>Finanzas y contabilidad</h2>
+                            <p id="finanzasSubtitle">Datos fiscales de los clientes</p>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>RFC</th>
+                                        <th>Razón social</th>
+                                        <th>Régimen fiscal</th>
+                                        <th>Uso CFDI</th>
+                                        <th>Constancia</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finanzasTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div style="margin-top:8px; font-size:12px; color:var(--text-muted);">
+                            * Haz clic en una fila para ver los datos fiscales completos.
+                        </div>
+                    </section>
+
+                    <!-- INVENTARIO -->
+                    <section class="view" id="view-inventario">
+                        <div class="section-header">
+                            <h2>Inventario</h2>
+                            <p id="inventarioSubtitle">0 de 0 variantes</p>
+                        </div>
+                        <div class="table-container">
+                            <table class="inv-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:32px;"><input type="checkbox" id="inventarioSelectAll"></th>
+                                        <th>Producto</th>
+                                        <th>SKU</th>
+                                        <th>Comprometido</th>
+                                        <th>Disponible</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventarioTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- PROGRAMACIÓN (nueva vista) -->
+                    <section class="view" id="view-programacion">
+                        <div class="section-header">
+                            <h2>Programación</h2>
+                            <p>Módulo de programación de producción y logística</p>
+                        </div>
+                        <div style="padding:24px; background:var(--bg-surface); border:1px solid var(--border-light); text-align:center; color:var(--text-muted);">
+                            <div style="font-size:48px; margin-bottom:12px;">📅</div>
+                            <h3>Próximamente</h3>
+                            <p>En esta sección podrás gestionar la programación de producción, lotes y órdenes de trabajo.</p>
+                        </div>
+                    </section>
+
+                    <!-- VENTAS -->
+                    <section class="view" id="view-ventas">
+                        <div class="section-header">
+                            <h2>Módulo de Ventas</h2>
+                            <p id="ventasSubtitle">Selecciona un cliente y agrega productos</p>
+                        </div>
+                        <div class="ventas-container">
+                            <div class="ventas-cliente" style="display:grid; grid-template-columns:2fr 1fr; gap:16px; align-items:end; margin-bottom:12px;">
+                                <div class="field">
+                                    <label>Cliente</label>
+                                    <select id="ventasClienteSelect" style="width:100%;">
+                                        <option value="">Seleccionar cliente</option>
+                                    </select>
+                                </div>
+                                <div class="field" style="display:flex; align-items:flex-end;">
+                                    <button class="btn btn-secondary" id="ventasBtnLimpiarCliente" style="height:30px;">Limpiar</button>
+                                </div>
+                            </div>
+                            <div class="ventas-cliente-info" id="ventasClienteInfo" style="display:none; margin-bottom:12px; padding:8px 12px; background:var(--bg-toolbar); border:1px solid var(--border-light); font-size:13px;">
+                                <span id="ventasClienteNombre"></span> · 
+                                <span id="ventasClienteTipo"></span> · 
+                                Precio: <span id="ventasClientePrecio">Menudeo</span>
+                            </div>
+
+                            <div class="ventas-productos-busqueda" style="margin-bottom:16px;">
+                                <div class="field-row-2" style="gap:8px;">
+                                    <div class="field">
+                                        <label>Buscar producto</label>
+                                        <input type="text" id="ventasProductoBusqueda" placeholder="Nombre, SKU..." style="width:100%;">
+                                    </div>
+                                    <div class="field" style="display:flex; align-items:flex-end; gap:6px;">
+                                        <button class="btn btn-primary" id="ventasBtnBuscar" style="height:30px;">Buscar</button>
+                                        <button class="btn" id="ventasBtnLimpiarBusqueda" style="height:30px;">Limpiar</button>
+                                    </div>
+                                </div>
+                                <div id="ventasProductosResultados" style="margin-top:6px; max-height:200px; overflow-y:auto; border:1px solid var(--border-light); background:var(--bg-surface); display:none;">
+                                </div>
+                            </div>
+
+                            <div class="ventas-carrito" style="margin-bottom:16px;">
+                                <h4 style="font-size:13px; font-weight:600; margin-bottom:8px;">Carrito de compras</h4>
+                                <div class="table-container" id="ventasCarritoContainer">
+                                    <table>
+                                        <thead>
+                                            <tr><th>Producto</th><th>Variante</th><th>Cant.</th><th>Precio unit.</th><th>Subtotal</th><th>Acciones</th></tr>
+                                        </thead>
+                                        <tbody id="ventasCarritoBody"></tbody>
+                                    </table>
+                                </div>
+                                <div class="field" style="max-width:260px; margin-top:12px;">
+                                    <label>Método de pago</label>
+                                    <select id="ventasMetodoPago">
+                                        <option value="">Seleccionar</option>
+                                        <option value="Contado">Contado (efectivo)</option>
+                                        <option value="Tarjeta">Tarjeta</option>
+                                        <option value="Transferencia">Transferencia</option>
+                                        <option value="Crédito">Crédito</option>
+                                    </select>
+                                </div>
+                                <div style="margin-top:8px; display:flex; justify-content:flex-end; gap:16px; font-weight:500; flex-wrap:wrap;">
+                                    <span>Subtotal: <span id="ventasSubtotal">$0.00</span></span>
+                                    <span>Descuento: <span id="ventasDescuento">$0.00</span></span>
+                                    <span style="font-size:16px;">Total: <span id="ventasTotal">$0.00</span></span>
+                                </div>
+                                <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end;">
+                                    <button class="btn" id="ventasBtnLimpiarCarrito">Limpiar carrito</button>
+                                    <button class="btn btn-primary" id="ventasBtnRealizarVenta">Realizar venta</button>
+                                </div>
+                            </div>
+
+                            <!-- HISTORIAL DE VENTAS (CON CANCELACIÓN Y GENERAR REMISIÓN) -->
+                            <div style="margin-top:24px;">
+                                <h4 style="font-size:13px; font-weight:600; margin-bottom:8px;">Historial de ventas</h4>
+                                <div class="table-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Cliente</th>
+                                                <th>Total</th>
+                                                <th>Productos</th>
+                                                <th>Pago</th>
+                                                <th>Estado</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ventasHistorialBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONFIGURACIÓN -->
+                    <section class="view" id="view-configuracion">
+                        <div class="section-header">
+                            <h2 id="configTitle">Configuración del sistema</h2>
+                            <p id="configSubtitle">Selecciona una categoría para gestionar</p>
+                        </div>
+
+                        <div id="configMenuWrapper">
+                            <div class="config-menu-grid" id="configMenuGrid">
+                                <div class="config-card" data-target="subUsuarios">
+                                    <div class="config-card-icon">👥</div>
+                                    <div class="config-card-title">Usuarios</div>
+                                    <div class="config-card-desc">Gestión de usuarios y permisos</div>
+                                </div>
+                                <div class="config-card" data-target="subSistema">
+                                    <div class="config-card-icon">⚙️</div>
+                                    <div class="config-card-title">Sistema</div>
+                                    <div class="config-card-desc">Configuración general del sistema</div>
+                                </div>
+                                <div class="config-card" data-target="subPersonalizacion">
+                                    <div class="config-card-icon">🎨</div>
+                                    <div class="config-card-title">Personalización</div>
+                                    <div class="config-card-desc">Apariencia y preferencias</div>
+                                </div>
+                                <div class="config-card" data-target="subSeguridad">
+                                    <div class="config-card-icon">🔒</div>
+                                    <div class="config-card-title">Seguridad</div>
+                                    <div class="config-card-desc">Políticas de seguridad y accesos</div>
+                                </div>
+                                <div class="config-card" data-target="subLogs">
+                                    <div class="config-card-icon">📋</div>
+                                    <div class="config-card-title">Logs</div>
+                                    <div class="config-card-desc">Registro de actividades del sistema</div>
+                                </div>
+                                <div class="config-card" data-target="subRespaldos">
+                                    <div class="config-card-icon">💾</div>
+                                    <div class="config-card-title">Respaldos</div>
+                                    <div class="config-card-desc">Copia de seguridad y restauración</div>
+                                </div>
+                                <div class="config-card" data-target="subNotificaciones">
+                                    <div class="config-card-icon">🔔</div>
+                                    <div class="config-card-title">Notificaciones</div>
+                                    <div class="config-card-desc">Alertas y notificaciones del sistema</div>
+                                </div>
+                                <div class="config-card" data-target="subAPI">
+                                    <div class="config-card-icon">🔌</div>
+                                    <div class="config-card-title">API</div>
+                                    <div class="config-card-desc">Integraciones y servicios externos</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-subviews">
+                            <div class="config-subview" id="subUsuarios" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>👥 Gestión de usuarios</h3>
+                                    <p>Control de acceso y permisos de usuarios del sistema</p>
+                                    <div class="config-actions">
+                                        <button class="btn btn-sm btn-primary" id="btnAddUser"><span class="ic">+</span> Agregar usuario</button>
+                                        <button class="btn btn-sm" id="btnRefreshUsers"><span class="ic">⟳</span> Actualizar</button>
+                                    </div>
+                                </div>
+                                <div class="config-container">
+                                    <table class="config-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:24px;"></th>
+                                                <th>Usuario</th>
+                                                <th>Correo</th>
+                                                <th>Rol</th>
+                                                <th>Estado</th>
+                                                <th style="text-align:center;">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTableBody"></tbody>
+                                    </table>
+                                </div>
+                                <div style="margin-top:16px; padding:12px 16px; background:var(--bg-surface); border:1px solid var(--border-light);">
+                                    <h4 style="font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">Leyenda de permisos</h4>
+                                    <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:11px; color:var(--text-muted);">
+                                        <span><span style="display:inline-block; width:12px; height:12px; background:var(--accent); border:1px solid var(--border);"></span> Permitido</span>
+                                        <span><span style="display:inline-block; width:12px; height:12px; background:var(--bg-toolbar); border:1px solid var(--border);"></span> Denegado</span>
+                                        <span style="color:var(--status-danger);">⚠ Los usuarios solo pueden ver sus propios clientes</span>
+                                        <span style="color:var(--status-success);">★ Oscar (Director Comercial), Mauro y César (CEO) tienen acceso total</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subSistema" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>⚙️ Configuración del sistema</h3>
+                                    <p>Parámetros generales de la aplicación</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div class="field-row-2" style="margin-bottom:12px;">
+                                        <div class="field">
+                                            <label>Nombre de la empresa</label>
+                                            <input type="text" value="MA&CE Industrial" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                        </div>
+                                        <div class="field">
+                                            <label>RFC</label>
+                                            <input type="text" value="MAE123456789" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                        </div>
+                                    </div>
+                                    <div class="field-row-2">
+                                        <div class="field">
+                                            <label>Moneda predeterminada</label>
+                                            <select style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                                <option>MXN</option>
+                                                <option>USD</option>
+                                            </select>
+                                        </div>
+                                        <div class="field">
+                                            <label>Zona horaria</label>
+                                            <select style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                                <option>America/Mexico_City</option>
+                                                <option>America/New_York</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top:12px;">
+                                        <button class="btn btn-primary" onclick="mostrarToast('Configuración guardada')">Guardar cambios</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subPersonalizacion" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>🎨 Personalización</h3>
+                                    <p>Apariencia y preferencias del usuario</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Tema</label>
+                                        <select style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                            <option>Claro</option>
+                                            <option>Oscuro</option>
+                                            <option>Sistema</option>
+                                        </select>
+                                    </div>
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Idioma</label>
+                                        <select style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                            <option>Español</option>
+                                            <option>Inglés</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary" onclick="mostrarToast('Preferencias guardadas')">Guardar preferencias</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subSeguridad" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>🔒 Seguridad</h3>
+                                    <p>Políticas de seguridad y control de accesos</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Longitud mínima de contraseña</label>
+                                        <input type="number" value="8" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                    </div>
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Intentos de login permitidos</label>
+                                        <input type="number" value="5" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary" onclick="mostrarToast('Políticas de seguridad actualizadas')">Guardar políticas</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subLogs" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>📋 Logs del sistema</h3>
+                                    <p>Registro de actividades y eventos</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div style="font-size:13px; color:var(--text-muted);">Aquí se mostrarán los logs del sistema.</div>
+                                    <div style="margin-top:12px; background:var(--bg-toolbar); padding:10px; border:1px solid var(--border-light); font-size:12px; font-family:monospace; max-height:200px; overflow-y:auto;">
+                                        <div>[2026-07-22 10:15:32] Usuario Mauro inició sesión</div>
+                                        <div>[2026-07-22 09:45:12] Cliente NC-0004 actualizado por Oscar</div>
+                                        <div>[2026-07-22 09:20:05] Nuevo cliente NC-0007 creado por Marisol</div>
+                                        <div>[2026-07-22 08:50:44] Configuración de permisos modificada</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subRespaldos" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>💾 Respaldos</h3>
+                                    <p>Copia de seguridad y restauración de datos</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                        <button class="btn btn-primary" onclick="mostrarToast('Respaldo iniciado')">Crear respaldo</button>
+                                        <button class="btn" onclick="mostrarToast('Selecciona un archivo de respaldo')">Restaurar respaldo</button>
+                                        <button class="btn" onclick="mostrarToast('Descargando respaldo...')">Descargar último respaldo</button>
+                                    </div>
+                                    <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+                                        Último respaldo: 2026-07-22 10:00:00
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subNotificaciones" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>🔔 Notificaciones</h3>
+                                    <p>Alertas y notificaciones del sistema</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Correo para notificaciones</label>
+                                        <input type="email" value="admin@ma-ce.com" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                    </div>
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>Notificaciones activas</label>
+                                        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:4px;">
+                                            <label><input type="checkbox" checked> Nuevos clientes</label>
+                                            <label><input type="checkbox" checked> Cambios de estatus</label>
+                                            <label><input type="checkbox"> Pedidos pendientes</label>
+                                            <label><input type="checkbox" checked> Seguimiento de clientes</label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary" onclick="mostrarToast('Preferencias de notificación guardadas')">Guardar preferencias</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="config-subview" id="subAPI" style="display:none;">
+                                <div class="config-subview-header">
+                                    <button class="btn-back" onclick="mostrarMenuConfig()">← Regresar</button>
+                                    <h3>🔌 API e integraciones</h3>
+                                    <p>Configuración de servicios externos y API</p>
+                                </div>
+                                <div class="config-container" style="padding:20px;">
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>API Key</label>
+                                        <input type="text" value="sk_live_xxxxxxxxxxxx" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                    </div>
+                                    <div class="field" style="margin-bottom:12px;">
+                                        <label>URL del webhook</label>
+                                        <input type="text" value="https://api.ma-ce.com/webhook" style="border:1px solid var(--border); padding:6px 10px; width:100%;">
+                                    </div>
+                                    <div>
+                                        <button class="btn btn-primary" onclick="mostrarToast('Configuración de API guardada')">Guardar configuración</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- PANEL DE DETALLES DE CLIENTES -->
+                <aside class="detail-panel" id="detailPanel">
+                    <div class="detail-header">
+                        <h3 id="detailPanelTitle">Detalles del cliente</h3>
+                        <button class="close-btn" id="closeDetailPanel">✕</button>
+                    </div>
+                    <div class="detail-body" id="detailBody">
+                        <div class="detail-empty">Selecciona un cliente para ver sus datos</div>
+                    </div>
+                </aside>
+
+                <!-- NUEVO PANEL DE DETALLE DE INVENTARIO -->
+                <aside class="detail-panel" id="inventarioDetailPanel">
+                    <div class="detail-header">
+                        <h3 id="invDetailTitle">Detalle de producto</h3>
+                        <button class="close-btn" id="closeInventarioDetail">✕</button>
+                    </div>
+                    <div class="detail-body inv-detail-body" id="invDetailBody">
+                        <!-- El contenido se renderiza dinámicamente -->
+                    </div>
+                    <div class="inv-detail-footer">
+                        <button class="btn btn-primary" id="invDetailSaveBtn">Guardar</button>
+                    </div>
+                </aside>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODALES -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal" style="max-width:700px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Editar usuario</h3>
+                <button class="close-btn" id="closeModal">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <div class="field"><label>Nombre de usuario</label><input type="text" id="editUsername" readonly style="background:#f5f6f8; color:#6a6a6a;"></div>
+                <div class="field"><label>Correo electrónico</label><input type="email" id="editEmail" placeholder="usuario@correo.com"></div>
+                <div class="field"><label>Nueva contraseña (dejar en blanco para no cambiar)</label><input type="password" id="editPassword" placeholder="••••••••"></div>
+                <div class="field-row-2">
+                    <div class="field"><label>Rol</label><select id="editRole"><option value="Vendedor">Vendedor</option><option value="Director Comercial">Director Comercial</option><option value="CEO">CEO</option><option value="Administrador">Administrador</option></select></div>
+                    <div class="field"><label>Estado</label><select id="editStatus"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></div>
+                </div>
+                <div style="margin-top:12px; border-top:1px solid var(--border-light); padding-top:12px;">
+                    <label style="font-size:12px; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:8px;">Permisos de acceso</label>
+                    <div id="editPermissions" style="display:grid; grid-template-columns:1fr 1fr; gap:4px 12px;"></div>
+                    <div style="margin-top:8px; font-size:10px; color:var(--text-muted);">
+                        <span style="color:var(--status-danger);">*</span> Desmarcar para denegar acceso
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelModal">Cancelar</button>
+                <button class="btn btn-primary" id="saveUser">Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="fiscalModal">
+        <div class="modal" style="max-width:600px;">
+            <div class="modal-header">
+                <h3 id="fiscalModalTitle">Datos fiscales</h3>
+                <button class="close-btn" id="closeFiscalModal">✕</button>
+            </div>
+            <div class="modal-body" id="fiscalModalBody">
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
+                    <span style="color:var(--status-danger);">*</span> Campos obligatorios
+                    <span style="display:block; margin-top:4px; font-size:10px; color:var(--text-muted);">
+                        💡 Si subes constancia, los datos fiscales pasan a ser opcionales
+                    </span>
+                </div>
+                <div class="field" data-field="constanciaFiscalModal">
+                    <label>Constancia de situación fiscal</label>
+                    <input type="file" id="constanciaFiscalModalInput" accept=".pdf,.jpg,.jpeg,.png">
+                    <span style="font-size:10px; color:var(--text-muted);">Formatos: PDF, JPG, PNG (máx 5MB) - Opcional si completas datos</span>
+                    <div id="constanciaPreview" style="display:none; margin-top:6px;">
+                        <span style="font-size:11px; color:var(--status-success);">✅ Archivo seleccionado: </span>
+                        <span id="constanciaFileName" style="font-size:11px; font-weight:500;"></span>
+                        <button type="button" class="btn-icon" id="btnVerConstancia" style="margin-left:8px; padding:0 10px; height:22px;">👁 Ver</button>
+                        <button type="button" class="btn-icon danger" id="btnEliminarConstancia" style="margin-left:4px; padding:0 8px; height:22px;">✕</button>
+                    </div>
+                    <span class="field-error">Se requiere constancia o completar datos fiscales</span>
+                </div>
+                <div class="field" data-field="rfcFiscalModal">
+                    <label>RFC <span class="required">*</span></label>
+                    <input type="text" id="rfcModalInput" maxlength="13" placeholder="XAXX010101000" style="text-transform:uppercase;" required>
+                    <span class="field-error">RFC requerido (12-13 caracteres)</span>
+                    <span style="font-size:9px; color:var(--text-muted);">Ej: XAXX010101000</span>
+                </div>
+                <div class="field" data-field="cpFiscalModal">
+                    <label>Código postal <span class="required">*</span></label>
+                    <input type="text" id="cpModalInput" maxlength="5" placeholder="47270" required>
+                    <span class="field-error">CP requerido (5 dígitos)</span>
+                </div>
+                <div class="field" data-field="razonSocialFiscalModal">
+                    <label>Nombre o razón social <span class="required">*</span></label>
+                    <input type="text" id="razonSocialModalInput" placeholder="Nombre oficial de la empresa" required>
+                    <span class="field-error">Razón social requerida</span>
+                </div>
+                <div class="field" data-field="regimenFiscalModal">
+                    <label>Régimen fiscal <span class="required">*</span></label>
+                    <select id="regimenFiscalModalSelect" required>
+                        <option value="">Seleccionar régimen</option>
+                    </select>
+                    <span class="field-error">Régimen fiscal requerido</span>
+                </div>
+                <div class="field" data-field="correoFiscalModal">
+                    <label>Correo electrónico <span class="required">*</span></label>
+                    <input type="email" id="correoModalInput" placeholder="cliente@correo.com" required>
+                    <span class="field-error">Correo electrónico requerido</span>
+                </div>
+                <div class="field" data-field="usoCFDIModal">
+                    <label>Uso de CFDI <span class="required">*</span></label>
+                    <select id="usoCFDIModalSelect" required>
+                        <option value="">Seleccionar uso</option>
+                    </select>
+                    <span class="field-error">Uso de CFDI requerido</span>
+                </div>
+                <div style="margin-top:12px; padding:10px; background:#f5f6f8; border:1px solid var(--border-light); font-size:11px; color:var(--text-muted);">
+                    <strong>🔹 Regla:</strong> 
+                    <span id="reglaFiscalText">Si no subes constancia, todos los campos son obligatorios. Si subes constancia, los campos pasan a ser opcionales.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelFiscalModal">Cancelar</button>
+                <button class="btn btn-primary" id="saveFiscalData">Guardar datos fiscales</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="constanciaModal">
+        <div class="modal" style="max-width:80vw; max-height:80vh;">
+            <div class="modal-header">
+                <h3>Constancia de situación fiscal</h3>
+                <button class="close-btn" id="closeConstanciaModal">✕</button>
+            </div>
+            <div class="modal-body" id="constanciaModalBody" style="text-align:center; padding:20px;">
+                <div id="constanciaPreviewContainer">
+                    <p style="color:var(--text-muted);">No hay constancia cargada</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btnDescargarConstanciaModal">⬇ Descargar</button>
+                <button class="btn" id="closeConstanciaModalBtn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PRODUCTO CON IMAGEN -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal" style="max-width:640px;">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Nuevo producto</h3>
+                <button class="close-btn" id="closeProductModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="field-row-2">
+                    <div class="field"><label>Nombre del producto <span class="required">*</span></label><input type="text" id="productNombre" placeholder="Tela de algodón"></div>
+                    <div class="field"><label>Categoría</label><input type="text" id="productCategoria" placeholder="Telas"></div>
+                </div>
+                <div class="field" style="margin-top:8px;">
+                    <label>Imagen del producto</label>
+                    <input type="file" id="productImagenInput" accept="image/*">
+                    <div id="productImagenPreview" style="margin-top:6px; display:none; position:relative;">
+                        <img id="productImagenPreviewImg" style="max-width:100%; max-height:150px; border:1px solid var(--border-light); border-radius:var(--radius);">
+                        <button type="button" id="productImagenRemove" style="position:absolute; top:4px; right:4px; background:rgba(255,0,0,0.7); color:#fff; border:none; border-radius:50%; width:24px; height:24px; cursor:pointer; font-weight:bold;">✕</button>
+                    </div>
+                    <span style="font-size:10px; color:var(--text-muted);">Formatos: JPG, PNG, GIF (máx 2MB)</span>
+                </div>
+                <div style="margin-top:14px; border-top:1px solid var(--border-light); padding-top:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+                        <label style="font-size:12px; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.3px;">Variantes</label>
+                        <button type="button" class="btn btn-sm" id="btnAddVariante">+ Agregar variante</button>
+                    </div>
+                    <div id="varianteRows"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelProductModal">Cancelar</button>
+                <button class="btn btn-primary" id="saveProductBtn">Guardar producto</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="stockAdjustModal">
+        <div class="modal" style="max-width:420px;">
+            <div class="modal-header">
+                <h3>Ajustar stock</h3>
+                <button class="close-btn" id="closeStockAdjustModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="font-size:13px; font-weight:600; margin-bottom:4px;" id="ajusteProductoNombre"></div>
+                <div style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Disponible actual: <strong id="ajusteDisponibleActual">0</strong></div>
+                <div class="field-row-2">
+                    <div class="field">
+                        <label>Tipo de movimiento</label>
+                        <select id="ajusteTipo">
+                            <option value="entrada">Entrada (+)</option>
+                            <option value="salida">Salida (-)</option>
+                        </select>
+                    </div>
+                    <div class="field"><label>Cantidad</label><input type="number" id="ajusteCantidad" min="1" placeholder="0"></div>
+                </div>
+                <div class="field"><label>Nota / motivo</label><textarea id="ajusteNota" rows="2" placeholder="Ej. Reabastecimiento de proveedor, producto dañado, etc."></textarea></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="cancelStockAdjustModal">Cancelar</button>
+                <button class="btn btn-primary" id="saveStockAdjustModal">Guardar ajuste</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historialModal">
+        <div class="modal" style="max-width:460px;">
+            <div class="modal-header">
+                <h3>Historial de ajustes</h3>
+                <button class="close-btn" id="closeHistorialModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="font-size:13px; font-weight:600; margin-bottom:10px;" id="historialProductoNombre"></div>
+                <div id="historialLista"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeHistorialModalFooter">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
